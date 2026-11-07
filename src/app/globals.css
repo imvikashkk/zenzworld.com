@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Colours are sampled from the Zenz World logo. */
+@theme {
+  --color-night: #07051a;
+  --color-night-raised: #0f0b2e;
+  --color-ink: #f3f1ff;
+  --color-muted: #a9a5cc;
+  --color-line: rgb(243 241 255 / 0.14);
+  --color-cyan: #2fdcff;
+  --color-violet: #a98bff;
+  --color-magenta: #f07bff;
+  --color-paper: #f3f1ff;
+  --color-graphite: #4a4670;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: var(--color-night);
+}
+
+/* Wide, heavy display type that echoes the logo's stretched Z. */
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.brand-gradient {
+  background: linear-gradient(95deg, #2fdcff, #4d7dff 38%, #a24dff 68%, #f07bff);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 55% at 74% 42%, rgb(90 50 230 / 0.34), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 90% 78%, rgb(30 150 255 / 0.2), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  .drift {
+    animation:
+      fade 1.4s ease-out both,
+      drift 9s ease-in-out 1.4s infinite;
+  }
+
+  .ticker {
+    animation: ticker 60s linear infinite;
+  }
+
+  .live-dot {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  .orbit {
+    transform-origin: center;
+    animation: spin 60s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
