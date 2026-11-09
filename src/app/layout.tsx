@@ -14,14 +14,14 @@ const body = Instrument_Sans({
 });
 
 const description =
-  "Zenz World is one studio for software development, Meta and Google Ads, and video production, streaming and editing.";
+  "Zenz World provides entertainment and media services: OTT platform operations, film, web series and video production, audio-visual content creation and distribution, broadcasting and online streaming, advertising and media marketing, and content licensing, publishing and entertainment consultancy.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zenzworld.com"),
-  title: "Zenz World | Software, Ads and Video",
+  title: "Zenz World | Entertainment and Media Services",
   description,
   openGraph: {
-    title: "Zenz World",
+    title: "Zenz World | Entertainment and Media Services",
     description,
     siteName: "Zenz World",
     type: "website",

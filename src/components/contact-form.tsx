@@ -70,7 +70,7 @@ export function ContactForm() {
           name="message"
           required
           rows={4}
-          placeholder="What you want to achieve, and when you need it."
+          placeholder="What you want to make or release, who it's for and when you need it."
           className={`${fieldClass} resize-y font-normal`}
         />
       </label>

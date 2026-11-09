@@ -1,29 +1,29 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { ServiceIcon } from "@/components/icons";
 import { SiteHeader } from "@/components/site-header";
-import { AdsVisual, LoopDiagram, SoftwareVisual, VideoVisual } from "@/components/visuals";
+import { LoopDiagram, MarketingVisual, ProductionVisual, StreamingVisual } from "@/components/visuals";
 import {
   allServices,
+  businessLines,
   comparison,
   CONTACT_EMAIL,
   engagements,
   facts,
   faqs,
+  heroRow,
   mailto,
   navLinks,
   practices,
   processSteps,
   scenarios,
+  TAGLINE,
 } from "@/content/site";
 
 const container = "mx-auto max-w-7xl px-5 sm:px-8";
-const heroLines = [
-  { text: "Build it.", href: "#software", accent: "hover:text-cyan" },
-  { text: "Run the ads.", href: "#ads", accent: "hover:text-violet" },
-  { text: "Roll camera.", href: "#video", accent: "hover:text-magenta" },
-];
-const practiceList = [practices.software, practices.ads, practices.video];
+const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
+const practiceList = [practices.production, practices.streaming, practices.marketing];
 
 function SectionIntro({
   eyebrow,
@@ -104,72 +104,111 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="hero-glow absolute inset-0" aria-hidden />
-          <div className={`${container} relative flex min-h-[calc(100svh-7.5rem)] flex-col justify-center py-14 lg:py-16`}>
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <h1 className="display text-[clamp(2.2rem,10.6vw,6.5rem)] lg:text-[clamp(2.6rem,8vw,6.5rem)]">
-                  {heroLines.map((line, i) => (
-                    <a
-                      key={line.href}
-                      href={line.href}
-                      style={{ "--i": i } as React.CSSProperties}
-                      className={`rise block w-fit transition-colors ${line.accent}`}
-                    >
-                      {line.text}
-                    </a>
-                  ))}
-                </h1>
-                <p
-                  style={{ "--i": 3 } as React.CSSProperties}
-                  className="rise mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
-                >
-                  Zenz World is one studio for software development, Meta and
-                  Google Ads, and video production, streaming and editing.
-                </p>
-                <div
-                  style={{ "--i": 4 } as React.CSSProperties}
-                  className="rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
-                >
-                  <a
-                    href="#contact"
-                    className="brand-gradient rounded-full px-7 py-3.5 font-semibold text-night transition-[filter] hover:brightness-110"
-                  >
-                    Start a project
-                  </a>
-                  <a
-                    href="#services"
-                    className="font-medium underline decoration-line underline-offset-8 transition-colors hover:decoration-ink"
-                  >
-                    See what we do
-                  </a>
-                </div>
-              </div>
-              <div className="relative mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none" aria-hidden>
-                <svg
-                  viewBox="0 0 400 400"
-                  className="orbit absolute inset-0 m-auto w-full overflow-visible opacity-40"
-                  fill="none"
-                >
-                  <circle cx="200" cy="200" r="198" stroke="#a98bff" strokeWidth="1" strokeDasharray="2 9" />
-                  <circle cx="200" cy="2" r="4" fill="#f07bff" />
-                  <circle cx="2" cy="200" r="3" fill="#2fdcff" />
-                </svg>
-                <div className="flex aspect-square items-center justify-center">
-                  <Image
-                    src="/zenz-mark.png"
-                    alt=""
-                    width={864}
-                    height={575}
-                    sizes="(min-width: 1024px) 32vw, 320px"
-                    className="drift w-[86%]"
-                    priority
-                  />
-                </div>
+        {/* Hero: styled like a streaming app's featured banner */}
+        <section aria-labelledby="hero-title" className="hero-stage relative overflow-hidden">
+          <div aria-hidden className="absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[64%]">
+            <div className="scanlines absolute inset-0" />
+            <div className="relative w-[78%] max-w-[34rem] translate-y-[-12%] opacity-35 lg:translate-y-[-8%] lg:opacity-100">
+              <svg viewBox="0 0 400 400" className="orbit absolute inset-0 m-auto w-full overflow-visible opacity-50" fill="none">
+                <circle cx="200" cy="200" r="198" stroke="#a98bff" strokeWidth="1" strokeDasharray="2 9" />
+                <circle cx="200" cy="2" r="4" fill="#f07bff" />
+                <circle cx="2" cy="200" r="3" fill="#2fdcff" />
+              </svg>
+              <div className="flex aspect-square items-center justify-center">
+                <Image
+                  src="/zenz-mark.png"
+                  alt=""
+                  width={864}
+                  height={575}
+                  sizes="(min-width: 1024px) 36vw, 70vw"
+                  className="drift w-[88%] drop-shadow-[0_0_60px_rgba(162,77,255,0.45)]"
+                  priority
+                />
               </div>
             </div>
+          </div>
+          <div className="hero-fade absolute inset-0" aria-hidden />
+
+          <div className={`${container} relative flex min-h-[calc(100svh-4rem)] flex-col justify-end pt-16 pb-8 lg:pt-20`}>
+            <div className="max-w-3xl">
+              <p style={rise(0)} className="rise flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-bold tracking-[0.2em] uppercase">
+                <span className="gradient-text hidden sm:inline">Zenz World</span>
+                <span className="hidden text-muted sm:inline">·</span>
+                <span className="text-ink/80">{TAGLINE}</span>
+              </p>
+              <h1
+                id="hero-title"
+                style={rise(1)}
+                className="rise display mt-5 text-[clamp(2.6rem,8.5vw,5.75rem)]"
+              >
+                Stories made
+                <span className="gradient-text block pb-2">to stream.</span>
+              </h1>
+              <div style={rise(2)} className="rise mt-6 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className="flex items-center gap-1.5 rounded bg-[#e5234f] px-2 py-1 font-bold tracking-wide text-white">
+                  <span className="live-dot size-1.5 rounded-full bg-white" />
+                  LIVE
+                </span>
+                <span className="rounded border border-ink/30 px-2 py-0.5 tracking-wide">OTT</span>
+                <span className="rounded border border-ink/30 px-2 py-0.5 tracking-wide">ON DEMAND</span>
+                <span className="ml-1 text-muted">Films · Web Series · Streaming · Licensing</span>
+              </div>
+              <p style={rise(3)} className="rise mt-6 max-w-xl text-lg leading-relaxed text-ink/80 sm:text-xl">
+                We produce films, web series and video, run OTT platforms and
+                live streams, and market, license and publish content for
+                every screen.
+              </p>
+              <div style={rise(4)} className="rise mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  className="flex items-center gap-2.5 rounded-md bg-ink px-6 py-3.5 font-bold text-night transition-colors hover:bg-ink/85"
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>
+                    <path d="M7 4.5v15l12.5-7.5z" />
+                  </svg>
+                  Start a project
+                </a>
+                <a
+                  href="#services"
+                  className="flex items-center gap-2.5 rounded-md bg-ink/15 px-6 py-3.5 font-bold backdrop-blur transition-colors hover:bg-ink/25"
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  Explore services
+                </a>
+              </div>
+            </div>
+
+            <nav aria-label="Browse services" style={rise(5)} className="rise mt-12 lg:mt-14">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-base font-semibold">Browse by service</h2>
+                <a href="#services" className="text-sm text-muted transition-colors hover:text-ink">
+                  See all
+                </a>
+              </div>
+              <ul className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+                {heroRow.map((tile) => (
+                  <li key={tile.title} className="w-52 shrink-0 snap-start lg:w-auto">
+                    <a
+                      href={tile.href}
+                      className={`group relative flex aspect-video flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br p-3 ring-1 ring-line transition duration-300 hover:z-10 hover:scale-[1.05] hover:ring-ink/60 ${tile.tone}`}
+                    >
+                      <span className="flex items-center justify-between">
+                        <ServiceIcon name={tile.icon} className="size-5 text-ink" />
+                        <span className="rounded bg-night/50 px-1.5 py-0.5 text-[0.6rem] font-bold tracking-wide text-ink/90 uppercase">
+                          {tile.tag}
+                        </span>
+                      </span>
+                      <span className="display text-base leading-tight text-ink drop-shadow">{tile.title}</span>
+                      <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-ink/20">
+                        <span className="block h-full w-0 bg-ink transition-[width] duration-500 group-hover:w-full" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </section>
 
@@ -192,7 +231,10 @@ export default function Home() {
         {/* Overview */}
         <section id="services" aria-labelledby="services-title" className={`${container} reveal py-20 lg:py-28`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-            <SectionIntro eyebrow="What we do" id="services-title" title="Three practices. One team." />
+            <SectionIntro eyebrow="Nature of business" id="services-title" title={TAGLINE}>
+              The firm is engaged in the business of entertainment and media
+              services, including:
+            </SectionIntro>
             <dl className="flex gap-10">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col-reverse">
@@ -202,41 +244,49 @@ export default function Home() {
               ))}
             </dl>
           </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {practiceList.map((practice) => (
-              <a
-                key={practice.id}
-                href={`#${practice.id}`}
-                className={`group flex flex-col md:min-h-64 rounded-2xl border border-line bg-night-raised p-6 transition-colors ${practice.border}`}
-              >
-                <p className={`display text-2xl leading-tight ${practice.accent}`}>{practice.label}</p>
-                <p className="mt-3 leading-relaxed text-muted">{practice.summary}</p>
-                <ul className="mt-auto flex flex-wrap gap-2 pt-8">
-                  {practice.offers.map((offer) => (
-                    <li key={offer.name} className="rounded-full border border-line px-3 py-1 text-sm">
-                      {offer.name}
-                    </li>
-                  ))}
-                </ul>
-              </a>
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {businessLines.map((line, index) => (
+              <li key={line.title}>
+                <a
+                  href={line.href}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-night-raised p-6 transition duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-2xl hover:shadow-black/50 sm:p-7"
+                >
+                  <span
+                    aria-hidden
+                    className={`absolute -top-20 -right-20 size-48 rounded-full bg-gradient-to-br opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-45 ${line.tone}`}
+                  />
+                  <span className="relative flex items-start justify-between">
+                    <span className={`flex size-12 items-center justify-center rounded-xl bg-gradient-to-br text-night shadow-lg shadow-black/30 ${line.tone}`}>
+                      <ServiceIcon name={line.icon} />
+                    </span>
+                    <span className="font-mono text-sm text-muted">{String(index + 1).padStart(2, "0")}</span>
+                  </span>
+                  <h3 className="relative mt-8 text-lg leading-snug font-semibold text-balance sm:text-xl">{line.title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-muted sm:text-base">{line.detail}</p>
+                  <span className="relative mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-cyan">
+                    Explore
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <Practice practice={practices.software}>
-          <SoftwareVisual />
+        <Practice practice={practices.production}>
+          <ProductionVisual />
         </Practice>
-        <Practice practice={practices.ads} background="bg-night-raised" flip>
-          <AdsVisual />
+        <Practice practice={practices.streaming} background="bg-night-raised" flip>
+          <StreamingVisual />
         </Practice>
-        <Practice practice={practices.video}>
-          <VideoVisual />
+        <Practice practice={practices.marketing}>
+          <MarketingVisual />
         </Practice>
 
         {/* Scenarios */}
         <section aria-labelledby="scenarios-title" className="border-t border-line">
           <div className={`${container} reveal py-20 lg:py-28`}>
-            <SectionIntro eyebrow="Where we come in" id="scenarios-title" title="Start with the problem. We'll match the services." />
+            <SectionIntro eyebrow="Where we come in" id="scenarios-title" title="Start with where you are. We'll match the services." />
             <ul className="mt-12 grid gap-x-12 md:grid-cols-2">
               {scenarios.map((scenario) => (
                 <li key={scenario.title} className="border-t border-line py-7">
@@ -254,9 +304,9 @@ export default function Home() {
           <div className="brand-gradient h-px" aria-hidden />
           <div className={`${container} reveal grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28`}>
             <div>
-              <SectionIntro eyebrow="Why one studio" id="together-title" title="Each part makes the next one better.">
-                The video becomes the ad. The ad brings people to the site. The
-                site shows what worked, and that shapes the next video.
+              <SectionIntro eyebrow="Why one company" id="together-title" title="Make it, stream it and sell it with one team.">
+                The production feeds the platform. The platform needs an
+                audience. What the audience watches shapes the next production.
               </SectionIntro>
               <table className="mt-10 w-full border-collapse text-left text-sm leading-relaxed sm:text-base">
                 <thead>
@@ -282,7 +332,7 @@ export default function Home() {
         {/* Process */}
         <section id="process" aria-labelledby="process-title" className="bg-paper text-night">
           <div className={`${container} reveal py-20 lg:py-28`}>
-            <SectionIntro eyebrow="How we work" id="process-title" title="Four steps, from brief to results." />
+            <SectionIntro eyebrow="How we work" id="process-title" title="Four steps, from idea to audience." />
             <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
               {processSteps.map((step, index) => (
                 <li key={step.title} className="border-t-2 border-night pt-5">
@@ -298,7 +348,7 @@ export default function Home() {
         {/* Ways to work */}
         <section aria-labelledby="engage-title">
           <div className={`${container} reveal py-20 lg:py-28`}>
-            <SectionIntro eyebrow="Ways to work with us" id="engage-title" title="Hire us for a project, a month or a launch." />
+            <SectionIntro eyebrow="Ways to work with us" id="engage-title" title="Hire us for a title, a season or a full release." />
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {engagements.map((item) => (
                 <article key={item.title} className="flex flex-col rounded-2xl border border-line p-6 sm:p-7">
@@ -344,7 +394,7 @@ export default function Home() {
           <div className={`${container} reveal relative grid gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-28`}>
             <div className="lg:col-span-5">
               <h2 id="contact-title" className="display text-[clamp(2.3rem,4.4vw,3.5rem)] text-balance">
-                What are you working on?
+                What are you making?
               </h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
                 Tell us what you need and when you need it. We&rsquo;ll come
@@ -373,7 +423,7 @@ export default function Home() {
               <span className="display text-base tracking-tight">Zenz World</span>
             </div>
             <p className="mt-4 max-w-xs leading-relaxed text-muted">
-              One studio for software, ads and video.
+              {TAGLINE}: production, OTT and streaming, marketing and licensing.
             </p>
           </div>
           {practiceList.map((practice) => (
@@ -403,7 +453,7 @@ export default function Home() {
           </div>
         </div>
         <div className={container}>
-          <p className="border-t border-line py-6 text-sm text-muted">© Zenz World</p>
+          <p className="border-t border-line py-6 text-sm text-muted">© Zenz World · {TAGLINE}</p>
         </div>
       </footer>
     </>
