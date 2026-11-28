@@ -15,8 +15,11 @@ const paths: Record<BusinessIcon, React.ReactNode> = {
       <path d="m8.5 4.3 2.4 3.9M13.6 3.3 16 7.2" />
     </>
   ),
-  wave: (
-    <path d="M3 12h1.5M7 8v8M10.5 5v14M14 9v6M17.5 6.5v11M21 12h-1" />
+  code: (
+    <>
+      <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />
+      <path d="m13.5 5-3 14" />
+    </>
   ),
   broadcast: (
     <>

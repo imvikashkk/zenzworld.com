@@ -14,14 +14,14 @@ const body = Instrument_Sans({
 });
 
 const description =
-  "Zenz World provides entertainment and media services: OTT platform operations, film, web series and video production, audio-visual content creation and distribution, broadcasting and online streaming, advertising and media marketing, and content licensing, publishing and entertainment consultancy.";
+  "Zenz World provides software development and programming, advertising and digital marketing, web portals, streaming and media platforms, and video, web series and digital content creation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zenzworld.com"),
-  title: "Zenz World | Entertainment and Media Services",
+  title: "Zenz World | Digital Media, Content and Technology",
   description,
   openGraph: {
-    title: "Zenz World | Entertainment and Media Services",
+    title: "Zenz World | Digital Media, Content and Technology",
     description,
     siteName: "Zenz World",
     type: "website",

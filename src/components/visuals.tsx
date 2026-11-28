@@ -80,8 +80,8 @@ export function StreamingVisual() {
 const releasePlan = [
   { label: "Trailer drop", status: "Live", tone: "bg-cyan text-night" },
   { label: "Social campaign", status: "Running", tone: "bg-violet text-night" },
-  { label: "OTT licence", status: "Signed", tone: "bg-magenta text-night" },
-  { label: "Music publishing", status: "Planned", tone: "bg-ink/10 text-ink" },
+  { label: "Search ads", status: "Running", tone: "bg-magenta text-night" },
+  { label: "Influencer collab", status: "Planned", tone: "bg-ink/10 text-ink" },
 ];
 
 export function MarketingVisual() {
@@ -229,6 +229,66 @@ export function LoopDiagram() {
           <p className="mt-1 text-xs text-muted">{node.detail}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+const codeLines = [
+  { indent: 0, parts: [["w-10", "bg-violet/70"], ["w-16", "bg-cyan/70"]] },
+  { indent: 1, parts: [["w-14", "bg-magenta/60"], ["w-24", "bg-ink/25"]] },
+  { indent: 1, parts: [["w-8", "bg-violet/70"], ["w-20", "bg-azure/70"], ["w-10", "bg-ink/25"]] },
+  { indent: 2, parts: [["w-28", "bg-ink/25"], ["w-12", "bg-cyan/60"]] },
+  { indent: 2, parts: [["w-16", "bg-magenta/60"], ["w-14", "bg-ink/25"]] },
+  { indent: 1, parts: [["w-6", "bg-violet/70"]] },
+  { indent: 0, parts: [["w-4", "bg-ink/25"]] },
+];
+
+const indents = ["pl-0", "pl-5", "pl-10"];
+
+export function TechVisual() {
+  return (
+    <div aria-hidden className="relative pb-10 sm:pr-14">
+      <div className={`${frame} overflow-hidden`}>
+        <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+          <span className="size-2.5 rounded-full bg-[#e5234f]/80" />
+          <span className="size-2.5 rounded-full bg-violet/70" />
+          <span className="size-2.5 rounded-full bg-cyan/70" />
+          <span className="ml-3 rounded bg-ink/10 px-2 py-0.5 font-mono text-[0.65rem] text-muted">player.tsx</span>
+        </div>
+        <div className="space-y-2.5 p-4 font-mono sm:p-5">
+          {codeLines.map((line, index) => (
+            <div key={index} className="flex items-center gap-3">
+              <span className="w-4 text-right text-[0.65rem] text-muted/60">{index + 1}</span>
+              <div className={`flex gap-2 ${indents[line.indent]}`}>
+                {line.parts.map(([width, color], part) => (
+                  <Bar key={part} className={`${width} ${color}`} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs">
+          <span className="flex items-center gap-2 text-muted">
+            <span className="size-1.5 rounded-full bg-cyan" />
+            Build passed
+          </span>
+          <span className="rounded bg-azure/20 px-2 py-0.5 font-semibold text-azure">Deployed</span>
+        </div>
+      </div>
+      <div className="absolute right-0 bottom-0 w-40 rounded-xl border border-line bg-night-raised p-2 shadow-2xl shadow-black/60 sm:w-52">
+        <div className="flex items-center gap-1.5 px-1 pb-2">
+          <Image src="/zenz-mark.png" alt="" width={42} height={28} className="h-3 w-auto" />
+          <span className="h-1.5 flex-1 rounded-full bg-ink/10" />
+        </div>
+        <div className="flex aspect-video items-center justify-center rounded-md bg-gradient-to-br from-[#4d7dff] via-[#8a3df0] to-[#f07bff] text-sm text-ink">
+          ▶
+        </div>
+        <div className="mt-2 grid grid-cols-3 gap-1">
+          <div className="aspect-video rounded-sm bg-magenta/50" />
+          <div className="aspect-video rounded-sm bg-violet/50" />
+          <div className="aspect-video rounded-sm bg-cyan/50" />
+        </div>
+      </div>
     </div>
   );
 }

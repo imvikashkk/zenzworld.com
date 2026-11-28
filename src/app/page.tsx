@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { ServiceIcon } from "@/components/icons";
 import { SiteHeader } from "@/components/site-header";
-import { LoopDiagram, MarketingVisual, ProductionVisual, StreamingVisual } from "@/components/visuals";
+import { LoopDiagram, MarketingVisual, ProductionVisual, StreamingVisual, TechVisual } from "@/components/visuals";
 import {
   allServices,
   businessLines,
@@ -23,7 +23,7 @@ import {
 
 const container = "mx-auto max-w-7xl px-5 sm:px-8";
 const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
-const practiceList = [practices.production, practices.streaming, practices.marketing];
+const practiceList = [practices.production, practices.streaming, practices.marketing, practices.technology];
 
 function SectionIntro({
   eyebrow,
@@ -151,12 +151,12 @@ export default function Home() {
                 </span>
                 <span className="rounded border border-ink/30 px-2 py-0.5 tracking-wide">OTT</span>
                 <span className="rounded border border-ink/30 px-2 py-0.5 tracking-wide">ON DEMAND</span>
-                <span className="ml-1 text-muted">Films · Web Series · Streaming · Licensing</span>
+                <span className="ml-1 text-muted">Video · Web Series · Streaming · Software</span>
               </div>
               <p style={rise(3)} className="rise mt-6 max-w-xl text-lg leading-relaxed text-ink/80 sm:text-xl">
-                We produce films, web series and video, run OTT platforms and
-                live streams, and market, license and publish content for
-                every screen.
+                We create video, web series and digital content, run web
+                portals and streaming platforms, build the software behind
+                them and market it all to the right audience.
               </p>
               <div style={rise(4)} className="rise mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -232,8 +232,8 @@ export default function Home() {
         <section id="services" aria-labelledby="services-title" className={`${container} reveal py-20 lg:py-28`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
             <SectionIntro eyebrow="Nature of business" id="services-title" title={TAGLINE}>
-              The firm is engaged in the business of entertainment and media
-              services, including:
+              The firm is engaged in the following registered business
+              activities:
             </SectionIntro>
             <dl className="flex gap-10">
               {facts.map((fact) => (
@@ -244,7 +244,7 @@ export default function Home() {
               ))}
             </dl>
           </div>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {businessLines.map((line, index) => (
               <li key={line.title}>
                 <a
@@ -282,6 +282,9 @@ export default function Home() {
         <Practice practice={practices.marketing}>
           <MarketingVisual />
         </Practice>
+        <Practice practice={practices.technology} background="bg-night-raised" flip>
+          <TechVisual />
+        </Practice>
 
         {/* Scenarios */}
         <section aria-labelledby="scenarios-title" className="border-t border-line">
@@ -304,8 +307,8 @@ export default function Home() {
           <div className="brand-gradient h-px" aria-hidden />
           <div className={`${container} reveal grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28`}>
             <div>
-              <SectionIntro eyebrow="Why one company" id="together-title" title="Make it, stream it and sell it with one team.">
-                The production feeds the platform. The platform needs an
+              <SectionIntro eyebrow="Why one company" id="together-title" title="Build it, make it and market it with one team.">
+                The content feeds the platform. The platform needs an
                 audience. What the audience watches shapes the next production.
               </SectionIntro>
               <table className="mt-10 w-full border-collapse text-left text-sm leading-relaxed sm:text-base">
@@ -348,7 +351,7 @@ export default function Home() {
         {/* Ways to work */}
         <section aria-labelledby="engage-title">
           <div className={`${container} reveal py-20 lg:py-28`}>
-            <SectionIntro eyebrow="Ways to work with us" id="engage-title" title="Hire us for a title, a season or a full release." />
+            <SectionIntro eyebrow="Ways to work with us" id="engage-title" title="Hire us for a project, a retainer or a full launch." />
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {engagements.map((item) => (
                 <article key={item.title} className="flex flex-col rounded-2xl border border-line p-6 sm:p-7">
@@ -417,13 +420,13 @@ export default function Home() {
 
       <footer className="border-t border-line bg-night-raised">
         <div className={`${container} grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12`}>
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2.5">
               <Image src="/zenz-mark.png" alt="" width={42} height={28} className="h-7 w-auto" />
               <span className="display text-base tracking-tight">Zenz World</span>
             </div>
             <p className="mt-4 max-w-xs leading-relaxed text-muted">
-              {TAGLINE}: production, OTT and streaming, marketing and licensing.
+              {TAGLINE}: software, platforms, marketing and content.
             </p>
           </div>
           {practiceList.map((practice) => (
@@ -441,7 +444,7 @@ export default function Home() {
           <div className="lg:col-span-2">
             <h2 className="text-sm font-semibold">Company</h2>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              {navLinks.slice(3).map((link) => (
+              {navLinks.slice(4).map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="transition-colors hover:text-ink">{link.label}</a>
                 </li>
